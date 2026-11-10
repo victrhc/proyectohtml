@@ -1,0 +1,52 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de productos</title>
+    <style>
+    body {
+        color: #E0F7FA;
+    }
+</style>
+</head>
+<body bgcolor="888888">
+    <h1>Registro de productos</h1>
+
+    <form id="formProducts">
+        <p>
+            <label for="clave_producto">Clave del producto:</label><br>
+            <input type="text" id="clave_producto" required>
+        </p>
+        <p>
+            <label for="nombre_producto">Nombre del producto:</label><br>
+            <input type="text" id="nombre_producto" required>
+        </p>
+        <p>
+            <label for="clave.proveedor">Clave del proveedor:</label><br>
+            <input type="text" id="clave.proveedor" required>
+        </p>
+        <p>
+            <label for="fecha_compra">Fecha de compra:</label><br>
+            <input type="text" id="fecha_compra" required>
+        </p>
+        <p>
+            <label for="precio">Precio del producto:</label><br>
+            <input type="text" id="precio" required>
+        </p>
+        <p>
+            <label for="cantidad">Cantidad solicitada:</label><br>
+            <input type="number" id="cantidad" required>
+        </p>
+        <p>
+            <label for="pago_total">Total a pagar:</label>
+            <input type="text" id="pago_total">
+        </p>
+        <button type="submit">Guardar</button>
+    </form>
+<script>
+    document.getElementById('formProducts').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Productos guardados con éxito!');
+            this.reset();
+        });
+</script>
+</body></html>

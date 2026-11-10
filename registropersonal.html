@@ -1,0 +1,33 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de personal</title>
+    <style>
+    body {
+        color: #E0F7FA;
+    }
+</style>
+</head>
+<body bgcolor="888888">
+    <h1>Registro de personal</h1>
+    <form id="formPersonal">
+        <p>
+            <label for="Nombre">Nombre del empleado:</label><br>
+            <input type="text" id="nombre" required>
+        </p>
+        <p>
+            <label for="puesto">Puesto:</label><br>
+            <select id="puesto" required>
+                <option value="">Seleccione un puesto</option>
+                <option value="gerente">Mesero</option>
+                <option value="cajero">Cajero</option>
+                <option value="contador">Contador</option>
+                <option value="limpieza">Personal de limpieza</option>
+                <option value="tecnico">Técnico Programador</option>
+            </select>
+        </p>
+        <p>
+            <label for="sueldo">Sueldo:</label><br>
+            <input type="text" id="sueldo" required>
+        </p>
+        <button type="submit">Guardar Empleado</button>
