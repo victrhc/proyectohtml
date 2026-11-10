@@ -1,0 +1,57 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de proveedores</title>
+    <style>
+    body {
+        color: #E0F7FA;
+    }
+</style>
+</head>
+<body bgcolor="888888">
+    <h1>Registro de proveedores</h1>
+
+    <form id="formProveedor">
+        <p>
+            <label for="clave">Clave del proveedor:</label><br>
+            <input type="text" id="clave" required>
+        </p>
+        <p>
+            <label for="direccion">Nombre o razón social:</label><br>
+            <input type="text" id="Nombre" required>
+        </p>
+        <p>
+            <label for="direccion">RFC del proveedor:</label><br>
+            <input type="text" id="rfc" required>
+        </p>
+        <p>
+            <label for="telefono">Dirección de la empresa:</label><br>
+            <input type="text" id="Dirección" required>
+        </p>
+        <p>
+            <label for="telefono">Teléfono:</label><br>
+            <input type="text" id="telefono" required>
+        </p>
+        <p>
+            <label for="correo">Correo electrónico:</label><br>
+            <input type="email" id="correo" required>
+        </p>
+        <p>
+            <label for="contacto">Contacto de quien va a surtir:</label>
+            <input type="text" id="contacto">
+        </p>
+        <p>
+            <label for="SitioWeb">Sitio web:</label>
+            <input type="text" id="sitioweb">
+        </p>
+        <button type="submit">Guardar</button>
+    </form>
+<script>
+    document.getElementById('formProveedor').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Proveedor guardado con éxito!');
+            this.reset();
+        });
+</script>
+</body></html>
+
