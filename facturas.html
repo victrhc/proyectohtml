@@ -1,0 +1,68 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Facturas</title>
+    <style>
+    body {
+        color: #E0F7FA;
+    }
+</style>
+</head>
+<body bgcolor="#121212">
+    <h1>Registro de Facturas</h1>
+
+    <form id="formProducts">
+        <p>
+            <label for="num_factura">Número de factura:</label><br>
+            <input type="text" id="num_factura" required>
+        </p>
+        <p>
+            <label for="fecha_factura">Fecha de factura:</label><br>
+            <input type="text" id="fecha_factura" required>
+        </p>
+        <p>
+            <label for="folio_fiscal">Folio fiscal de hacienda de la empresa:</label><br>
+            <input type="text" id="folio_fiscal" required>
+        </p>
+        <p>
+            <label for="nombre_cliente2">Nombre del cliente:</label><br>
+            <input type="text" id="nombre_cliente2" required>
+        </p>
+        <p>
+            <label for="RFC_cliente">RFC del cliente:</label><br>
+            <input type="text" id="RFC_cliente" required>
+        </p>
+        <button type="submit">Guardar</button>
+    </form>
+<script>
+    document.getElementById('formProducts').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Productos guardados con éxito!');
+            this.reset();
+        });
+</script>
+<h2>FACTURA</h2>
+
+<table border="1" width="100%">
+    
+    <tr>
+        <th colspan="5">Datos del Cliente</th>
+    </tr>
+
+    <tr>
+        <td><b>Número de Factura</b></td>
+        <td></td>
+        <td><b>Fecha</b></td>
+        <td colspan="2"></td>
+    </tr>
+
+    <tr>
+        <td><b>Folio Fiscal</b></td>
+        <td colspan="4"></td>
+    </tr>
+
+    <tr>
+        <td><b>Nombre del Cliente</b></td>
+        <td colspan="4"></td>
+    </tr>
+</body></html>

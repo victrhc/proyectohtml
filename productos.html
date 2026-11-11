@@ -8,37 +8,37 @@
     }
 </style>
 </head>
-<body bgcolor="888888">
+<body bgcolor="#121212">
     <h1>Registro de productos</h1>
 
     <form id="formProducts">
         <p>
             <label for="clave_producto">Clave del producto:</label><br>
-            <input type="text" id="clave_producto" required>
+            <input type="text" name="clave_producto" required>
         </p>
         <p>
             <label for="nombre_producto">Nombre del producto:</label><br>
-            <input type="text" id="nombre_producto" required>
+            <input type="text" name="nombre_producto" required>
         </p>
         <p>
             <label for="clave.proveedor">Clave del proveedor:</label><br>
-            <input type="text" id="clave.proveedor" required>
+            <input type="text" name="clave.proveedor" required>
         </p>
         <p>
             <label for="fecha_compra">Fecha de compra:</label><br>
-            <input type="text" id="fecha_compra" required>
+            <input type="text" name="fecha_compra" required>
         </p>
         <p>
             <label for="precio">Precio del producto:</label><br>
-            <input type="text" id="precio" required>
+            <input type="text" name="precio" required>
         </p>
         <p>
             <label for="cantidad">Cantidad solicitada:</label><br>
-            <input type="number" id="cantidad" required>
+            <input type="number" name="cantidad" required>
         </p>
         <p>
-            <label for="pago_total">Total a pagar:</label>
-            <input type="text" id="pago_total">
+            <label for="pago_total">Total a pagar:</label><br>
+            <input type="text" name="pago_total">
         </p>
         <button type="submit">Guardar</button>
     </form>
