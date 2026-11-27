@@ -1,0 +1,237 @@
+body {
+    background-color: #121212;
+    color: #E0F7FA;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 60px; 
+}
+
+.proyecto {
+    font-size: 22px;
+    text-align: center;
+}
+
+.eslogan {
+    font-size: 24px;
+    text-align: center;
+    font-style: italic;
+}
+
+.nombre-cafe {
+    font-size: 45px;
+    text-align: center;
+    font-weight: bold;
+    color: #80DEEA;
+}
+
+.linea-texto {
+    display: table;
+    margin: 15px auto;
+    border-bottom: 2px solid #28545A;
+    padding-bottom: 10px;
+}
+
+h1 {
+    color: #E0F7FA;
+    text-align: center;
+    font-size: 36px;
+}
+
+h2 {
+    color: #E0F7FA;
+    border-bottom: 2px solid #28545A;
+    padding-bottom: 10px;
+}
+
+h3 {
+    text-align: center;
+    color: #80DEEA;
+}
+
+.tarjeta {
+    background-color: #1E1E1E;
+    border: 1px solid #28545A;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+ul {
+    line-height: 2;
+}
+
+a {
+    color: #80DEEA;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: white;
+}
+
+img {
+    border-radius: 12px;
+}
+
+.encabezado {
+    text-align: center;
+    padding: 20px;
+}
+
+.logos img {
+    object-fit: cover;
+    margin: 5px;
+}
+
+.columnas {
+    display: flex;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.columnas .tarjeta {
+    flex: 1;
+}
+
+.menu {
+    width: 100%;
+    text-align: center;
+    border-spacing: 15px;
+}
+
+.menu td {
+    padding: 10px;
+}
+
+.menu img:hover {
+    transform: scale(1.05);
+}
+
+.barra-navegacion {
+    background-color: #1E1E1E;
+    border: 1px solid #28545A;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px auto;
+    width: calc(100% - 40px);
+    box-sizing: border-box;
+}
+
+.barra-navegacion ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.barra-navegacion li {
+    margin: 0;
+}
+
+.barra-navegacion a {
+    display: block;
+    color: #E0F7FA;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.barra-navegacion a:hover {
+    background-color: #28545A;
+    color: #FFFFFF;
+}
+
+/* --- NUEVOS ESTILOS PARA EL LOGIN Y FORMULARIOS --- */
+
+.body-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 0;
+}
+
+.caja-login {
+    width: 350px;
+    text-align: center;
+}
+
+.avatar-login {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.input-login {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #28545A;
+    background-color: #121212;
+    color: #E0F7FA;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.input-login:focus {
+    border-color: #80DEEA;
+}
+
+.boton-principal {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background-color: #28545A;
+    color: #E0F7FA;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton-principal:hover {
+    background-color: #80DEEA;
+    color: #121212;
+}
+
+.boton-salir {
+    padding: 8px 15px;
+    background-color: #28545A;
+    color: #E0F7FA;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.boton-salir:hover {
+    background-color: #80DEEA;
+    color: #121212;
+}
+
+.caja-demo {
+    margin-top: 20px;
+    font-size: 12px;
+    background-color: #121212;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #28545A;
+    text-align: left;
+    line-height: 1.6;
+}

@@ -1,0 +1,106 @@
+<html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - Coyocafé</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="body-login">
+
+<div class="tarjeta caja-login" id="contenedorLogin">
+    <div class="avatar-login">☕</div>
+    <h2 style="margin-top: 0;">Coyocafé</h2>
+    <p class="eslogan">"Un libro, un café y un momento para ti"</p>
+
+    <form id="formLogin" style="margin-top: 20px;">
+        <input type="email" id="correoLogin" placeholder="Correo electrónico" required class="input-login">
+        <input type="password" id="passLogin" placeholder="Contraseña" required class="input-login">
+        <button type="submit" class="boton-principal">Entrar al Sistema</button>
+    </form>
+
+    <p style="text-align: center; margin-top: 15px; font-size: 13px;">
+        ¿No tienes cuenta? <a href="#" onclick="alternarFormularios()" style="color: #80DEEA;">Regístrate aquí</a>
+    </p>
+</div>
+
+<div class="tarjeta caja-login hidden" id="contenedorRegistro" style="display: none;">
+    <div class="avatar-login">📝</div>
+    <h2 style="margin-top: 0;">Nuevo Usuario</h2>
+    <p class="eslogan">Crea tu cuenta en Coyocafé</p>
+
+    <form id="formRegistro" style="margin-top: 20px;">
+        <input type="text" id="nombreReg" placeholder="Nombre completo" required class="input-login">
+        <input type="email" id="correoReg" placeholder="Correo electrónico" required class="input-login">
+        <input type="password" id="passReg" placeholder="Contraseña" required class="input-login">
+        <button type="submit" class="boton-principal">Registrarse</button>
+    </form>
+
+    <p style="text-align: center; margin-top: 15px; font-size: 13px;">
+        ¿Ya tienes cuenta? <a href="#" onclick="alternarFormularios()" style="color: #80DEEA;">Inicia sesión</a>
+    </p>
+</div>
+
+<script>
+
+    function alternarFormularios() {
+        const loginBox = document.getElementById("contenedorLogin");
+        const regBox = document.getElementById("contenedorRegistro");
+        if (loginBox.style.display === "none") {
+            loginBox.style.display = "block";
+            regBox.style.display = "none";
+        } else {
+            loginBox.style.display = "none";
+            regBox.style.display = "block";
+        }
+    }
+
+    if (!localStorage.getItem("usuariosCoyocafe")) {
+        const usuariosIniciales = [
+            { nombre: "Supremo Admin", correo: "admin@coyocafe.mx", pass: "123", rol: "admin" }
+        ];
+        localStorage.setItem("usuariosCoyocafe", JSON.stringify(usuariosIniciales));
+    }
+
+    document.getElementById("formRegistro").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const nombre = document.getElementById("nombreReg").value;
+        const correo = document.getElementById("correoReg").value;
+        const pass = document.getElementById("passReg").value;
+
+        let usuarios = JSON.parse(localStorage.getItem("usuariosCoyocafe"));
+        
+        if (usuarios.some(u => u.correo === correo)) {
+            alert("Este correo ya está registrado.");
+            return;
+        }
+
+        usuarios.push({ nombre, correo, pass, rol: "cliente" });
+        localStorage.setItem("usuariosCoyocafe", JSON.stringify(usuarios));
+        
+        alert("¡Registro exitoso! Ahora puedes iniciar sesión.");
+        alternarFormularios();
+    });
+        document.getElementById("formLogin").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const correo = document.getElementById("correoLogin").value;
+        const pass = document.getElementById("passLogin").value;
+
+        let usuarios = JSON.parse(localStorage.getItem("usuariosCoyocafe"));
+        const usuarioEncontrado = usuarios.find(u => u.correo === correo && u.pass === pass);
+
+        if (usuarioEncontrado) {
+
+            localStorage.setItem("sesionActiva", "true");
+            localStorage.setItem("rolUsuario", usuarioEncontrado.rol);
+            localStorage.setItem("nombreUsuario", usuarioEncontrado.nombre);
+            
+            window.location.href = "pagprin.html";
+        } else {
+            alert("Correo o contraseña incorrectos.");
+        }
+    });
+</script>
+
+</body>
+</html>

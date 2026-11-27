@@ -7,6 +7,7 @@
         color: #E0F7FA;
     }
 </style>
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body bgcolor="#121212">
     <h1>Registro de personal</h1>
@@ -31,3 +32,12 @@
             <input type="text" id="sueldo" required>
         </p>
         <button type="submit">Guardar Empleado</button>
+    </form>
+<script>
+    document.getElementById('formPersonal').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Empleado guardado con éxito!');
+            this.reset();
+        });
+</script>
+</body></html>
