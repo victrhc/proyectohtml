@@ -19,12 +19,12 @@
         <button type="submit" class="boton-principal">Entrar al Sistema</button>
         
         <p style="text-align: right; margin-top: 8px; font-size: 12px;">
-            <a href="#" onclick="restablecerContrasena()" style="color: #80DEEA;">¿Olvidaste tu contraseña?</a>
+            <a href="#" id="btnOlvidePass" style="color: #80DEEA;">¿Olvidaste tu contraseña?</a>
         </p>
     </form>
 
     <p style="text-align: center; margin-top: 15px; font-size: 13px;">
-        ¿No tienes cuenta? <a href="#" onclick="alternarFormularios()" style="color: #80DEEA;">Regístrate aquí</a>
+        ¿No tienes cuenta? <a href="#" id="btnIrRegistro" style="color: #80DEEA;">Regístrate aquí</a>
     </p>
 </div>
 
@@ -36,17 +36,35 @@
     <form id="formRegistro" style="margin-top: 20px;">
         <input type="text" id="nombreReg" placeholder="Nombre completo" required class="input-login">
         <input type="email" id="correoReg" placeholder="Correo electrónico" required class="input-login">
-        <input type="password" id="passReg" placeholder="Contraseña" required class="input-login">
+        <input type="password" id="passReg" placeholder="Contraseña (mín. 6 caracteres)" required class="input-login">
         <button type="submit" class="boton-principal">Registrarse</button>
     </form>
 
     <p style="text-align: center; margin-top: 15px; font-size: 13px;">
-        ¿Ya tienes cuenta? <a href="#" onclick="alternarFormularios()" style="color: #80DEEA;">Inicia sesión</a>
+        ¿Ya tienes cuenta? <a href="#" id="btnIrLogin" style="color: #80DEEA;">Inicia sesión</a>
     </p>
 </div>
 
-<script>
-    function alternarFormularios() {
+<script type="module">
+
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAmfvcE8wm4scxLDIm-I04JTeLMlqbqn0M",
+  authDomain: "coyocae.firebaseapp.com",
+  projectId: "coyocae",
+  storageBucket: "coyocae.firebasestorage.app",
+  messagingSenderId: "463793564881",
+  appId: "1:463793564881:web:fbf3965ea093f212c069f0",
+  measurementId: "G-XYYFC7XD00"
+};
+
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+
+    function alternarFormularios(e) {
+        if (e) e.preventDefault();
         const loginBox = document.getElementById("contenedorLogin");
         const regBox = document.getElementById("contenedorRegistro");
         if (loginBox.style.display === "none") {
@@ -58,72 +76,64 @@
         }
     }
 
-    if (!localStorage.getItem("usuariosCoyocafe")) {
-        const usuariosIniciales = [
-            { nombre: "Víctor", correo: "admin@coyocafe.mx", pass: "123", rol: "admin" }
-        ];
-        localStorage.setItem("usuariosCoyocafe", JSON.stringify(usuariosIniciales));
-    }
+    document.getElementById("btnIrRegistro").addEventListener("click", alternarFormularios);
+    document.getElementById("btnIrLogin").addEventListener("click", alternarFormularios);
 
-    document.getElementById("formRegistro").addEventListener("submit", function(e) {
+    document.getElementById("formRegistro").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const nombre = document.getElementById("nombreReg").value;
-        const correo = document.getElementById("correoReg").value;
+        const nombre = document.getElementById("nombreReg").value.trim();
+        const correo = document.getElementById("correoReg").value.trim();
         const pass = document.getElementById("passReg").value;
 
-        let usuarios = JSON.parse(localStorage.getItem("usuariosCoyocafe"));
-        
-        if (usuarios.some(u => u.correo === correo)) {
-            alert("Este correo ya está registrado.");
-            return;
+        try {
+            const credenciales = await createUserWithEmailAndPassword(auth, correo, pass);
+           
+            await updateProfile(credenciales.user, { displayName: nombre });
+            
+            alert("¡Registro exitoso en la nube! Ahora puedes iniciar sesión.");
+            document.getElementById("formRegistro").reset();
+            alternarFormularios();
+        } catch (error) {
+            alert("Error al registrar: " + error.message);
         }
-
-        usuarios.push({ nombre, correo, pass, rol: "cliente" });
-        localStorage.setItem("usuariosCoyocafe", JSON.stringify(usuarios));
-        
-        alert("¡Registro exitoso! Ahora puedes iniciar sesión.");
-        alternarFormularios();
     });
 
-    document.getElementById("formLogin").addEventListener("submit", function(e) {
+    document.getElementById("formLogin").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const correo = document.getElementById("correoLogin").value;
+        const correo = document.getElementById("correoLogin").value.trim();
         const pass = document.getElementById("passLogin").value;
 
-        let usuarios = JSON.parse(localStorage.getItem("usuariosCoyocafe"));
-        const usuarioEncontrado = usuarios.find(u => u.correo === correo && u.pass === pass);
+        try {
+            const credenciales = await signInWithEmailAndPassword(auth, correo, pass);
+            const usuario = credenciales.user;
 
-        if (usuarioEncontrado) {
             localStorage.setItem("sesionActiva", "true");
-            localStorage.setItem("rolUsuario", usuarioEncontrado.rol);
-            localStorage.setItem("nombreUsuario", usuarioEncontrado.nombre);
+            localStorage.setItem("nombreUsuario", usuario.displayName || usuario.email);
+        
+            if (usuario.email === "hernandezcruz_v1@icloud.com") {
+                localStorage.setItem("rolUsuario", "admin");
+            } else {
+                localStorage.setItem("rolUsuario", "cliente");
+            }
             
             window.location.href = "index.html";
-        } else {
+        } catch (error) {
             alert("Correo o contraseña incorrectos.");
         }
     });
 
-    function restablecerContrasena() {
-        event.preventDefault();
-        
+    document.getElementById("btnOlvidePass").addEventListener("click", async (e) => {
+        e.preventDefault();
         const correoIngresado = prompt("Ingresa el correo electrónico asociado a tu cuenta de Coyocafé:");
         if (!correoIngresado) return;
 
-        let usuarios = JSON.parse(localStorage.getItem("usuariosCoyocafe")) || [];
-        const usuarioIndex = usuarios.findIndex(u => u.correo === correoIngresado.trim());
-
-        if (usuarioIndex !== -1) {
-            const nuevaPass = prompt("¡Correo encontrado! Ingresa tu nueva contraseña:");
-            if (nuevaPass) {
-                usuarios[usuarioIndex].pass = nuevaPass.trim();
-                localStorage.setItem("usuariosCoyocafe", JSON.stringify(usuarios));
-                alert("¡Contraseña actualizada con éxito! Ya puedes iniciar sesión.");
-            }
-        } else {
-            alert("El correo ingresado no está registrado en el sistema.");
+        try {
+            await sendPasswordResetEmail(auth, correoIngresado.trim());
+            alert("Se ha enviado un enlace a tu correo para restablecer tu contraseña.");
+        } catch (error) {
+            alert("No se pudo enviar el correo: " + error.message);
         }
-    }
+    });
 </script>
 
 </body>
