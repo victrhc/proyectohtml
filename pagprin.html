@@ -14,6 +14,11 @@
         <img src="logos/cmete.jpg" width="150" height="80">
         <img src="logos/cc.jpg" width="80" height="80">
     </div>
+    <div id="panelUsuario" style="margin: 15px 0; padding: 10px; background: #1E1E1E; border: 1px solid #28545A; border-radius: 8px; display: inline-block;">
+        <span id="textoBienvenida" style="color: #80DEEA; font-weight: bold;"></span>
+        <button id="botonSesion" onclick="gestionarSesion()" style="margin-left: 15px; padding: 6px 12px; background: #28545A; color: #E0F7FA; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Iniciar Sesión</button>
+    </div>
+
 <h1>ESCUELA NACIONAL PREPARATORIA</h1>
 <h2 class="proyecto linea-texto">De la idea a la web: desarrollo de negocios con tecnología</h2>
 <h2 class="eslogan linea-texto">"Un libro, un café y un momento para ti"</h2>
@@ -25,8 +30,12 @@
     <ul>
         <li><a href="libros.html">Lecturas</a></li>
         <li><a href="bebidas.html">Bebidas</a></li>
-        <li><a href="ingresos.html">Usuarios</a></li>
-    </ul>
+
+        <li class="solo-admin" style="display: none;"><a href="proveedores.html">Proveedores</a></li>
+            <li class="solo-admin" style="display: none;"><a href="productos.html">Productos</a></li>
+            <li class="solo-admin" style="display: none;"><a href="facturas.html">Facturas</a></li>
+            
+        </ul>
 </nav>
 
     
@@ -79,4 +88,42 @@ y propicio para el descanso y la cultura.
 </font></p>
 </div>
 
+<script>
+    window.addEventListener("DOMContentLoaded", function() {
+        const sesionActiva = localStorage.getItem("sesionActiva");
+        const rolUsuario = localStorage.getItem("rolUsuario");
+        const nombreUsuario = localStorage.getItem("nombreUsuario");
+
+        const textoBienvenida = document.getElementById("textoBienvenida");
+        const botonSesion = document.getElementById("botonSesion");
+        const menuIngresar = document.getElementById("menuIngresar");
+
+        if (sesionActiva === "true") {
+            textoBienvenida.textContent = `Hola, ${nombreUsuario} (${rolUsuario.toUpperCase()})`;
+            botonSesion.textContent = "Cerrar Sesión";
+
+            if (rolUsuario === "admin") {
+                document.querySelectorAll(".solo-admin").forEach(el => {
+                    el.style.display = "block";
+                });
+            }
+        } else {
+            textoBienvenida.textContent = "Visitante (No ha iniciado sesión)";
+            botonSesion.textContent = "Iniciar Sesión";
+        }
+    });
+
+    function gestionarSesion() {
+        const sesionActiva = localStorage.getItem("sesionActiva");
+        if (sesionActiva === "true") {
+        
+            localStorage.clear();
+            alert("Sesión cerrada con éxito.");
+            window.location.reload();
+        } else {
+            window.location.href = "ingresos.html";
+        }
+    }
+</script>
+</body>
 </html>
