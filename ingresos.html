@@ -17,6 +17,10 @@
         <input type="email" id="correoLogin" placeholder="Correo electrónico" required class="input-login">
         <input type="password" id="passLogin" placeholder="Contraseña" required class="input-login">
         <button type="submit" class="boton-principal">Entrar al Sistema</button>
+        
+        <p style="text-align: right; margin-top: 8px; font-size: 12px;">
+            <a href="#" onclick="restablecerContrasena()" style="color: #80DEEA;">¿Olvidaste tu contraseña?</a>
+        </p>
     </form>
 
     <p style="text-align: center; margin-top: 15px; font-size: 13px;">
@@ -42,7 +46,6 @@
 </div>
 
 <script>
-
     function alternarFormularios() {
         const loginBox = document.getElementById("contenedorLogin");
         const regBox = document.getElementById("contenedorRegistro");
@@ -81,7 +84,8 @@
         alert("¡Registro exitoso! Ahora puedes iniciar sesión.");
         alternarFormularios();
     });
-        document.getElementById("formLogin").addEventListener("submit", function(e) {
+
+    document.getElementById("formLogin").addEventListener("submit", function(e) {
         e.preventDefault();
         const correo = document.getElementById("correoLogin").value;
         const pass = document.getElementById("passLogin").value;
@@ -90,7 +94,6 @@
         const usuarioEncontrado = usuarios.find(u => u.correo === correo && u.pass === pass);
 
         if (usuarioEncontrado) {
-
             localStorage.setItem("sesionActiva", "true");
             localStorage.setItem("rolUsuario", usuarioEncontrado.rol);
             localStorage.setItem("nombreUsuario", usuarioEncontrado.nombre);
@@ -100,6 +103,27 @@
             alert("Correo o contraseña incorrectos.");
         }
     });
+
+    function restablecerContrasena() {
+        event.preventDefault();
+        
+        const correoIngresado = prompt("Ingresa el correo electrónico asociado a tu cuenta de Coyocafé:");
+        if (!correoIngresado) return;
+
+        let usuarios = JSON.parse(localStorage.getItem("usuariosCoyocafe")) || [];
+        const usuarioIndex = usuarios.findIndex(u => u.correo === correoIngresado.trim());
+
+        if (usuarioIndex !== -1) {
+            const nuevaPass = prompt("¡Correo encontrado! Ingresa tu nueva contraseña:");
+            if (nuevaPass) {
+                usuarios[usuarioIndex].pass = nuevaPass.trim();
+                localStorage.setItem("usuariosCoyocafe", JSON.stringify(usuarios));
+                alert("¡Contraseña actualizada con éxito! Ya puedes iniciar sesión.");
+            }
+        } else {
+            alert("El correo ingresado no está registrado en el sistema.");
+        }
+    }
 </script>
 
 </body>

@@ -1,7 +1,8 @@
 <html>
-<head><meta charset="UTF-8">
-<title>Coyocafé</title>
-<link rel="stylesheet" href="estilos.css">
+<head>
+    <meta charset="UTF-8">
+    <title>Coyocafé</title>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
@@ -32,13 +33,12 @@
         <li><a href="bebidas.html">Bebidas</a></li>
 
         <li class="solo-admin" style="display: none;"><a href="proveedores.html">Proveedores</a></li>
-            <li class="solo-admin" style="display: none;"><a href="productos.html">Productos</a></li>
-            <li class="solo-admin" style="display: none;"><a href="facturas.html">Facturas</a></li>
-            
-        </ul>
+        <li class="solo-admin" style="display: none;"><a href="productos.html">Productos</a></li>
+        <li class="solo-admin" style="display: none;"><a href="facturas.html">Facturas</a></li>
+        <li class="solo-admin" style="display: none;"><a href="registromo.html">Mobiliario</a></li>
+        <li class="solo-admin" style="display: none;"><a href="registropersonal.html">Personal</a></li>
+    </ul>
 </nav>
-
-    
 
 <div class="columnas">
 
@@ -73,17 +73,13 @@
 
 <div class="tarjeta">
     <h1>Misión</h1>
-<p><font size="4">
-    Ser un espacio de encuentro único que combine la pasión por la lectura y el buen café,
-    ofeciendo a nuestra conmunidad una amplia variedad de cafés artesanales, tés y tisanas en un ambiente cálido, acogedor
-y propicio para el descanso y la cultura.
-</font></p>
+<p><font size="4">Ser un espacio de encuentro único que combine la pasión por la lectura y el buen café, ofreciendo a nuestra comunidad una amplia variedad de cafés artesanales, tés y tisanas en un ambiente cálido, acogedor y propicio para el descanso y la cultura.</font></p>
 </div>
 
 <div class="tarjeta">
     <h1>Visión</h1>
 <p><font size="4">
-    Consolidarnos como el bookcoffe favorito de la comunidad escolar y local, reconocido por fomentar el hábito de la lectura,
+    Consolidarnos como el bookcoffee favorito de la comunidad escolar y local, reconocido por fomentar el hábito de la lectura,
     ofrecer productos de la más alta calidad y brindar un refugio entrañable donde cada taza cuente una historia diferente.
 </font></p>
 </div>
@@ -96,7 +92,6 @@ y propicio para el descanso y la cultura.
 
         const textoBienvenida = document.getElementById("textoBienvenida");
         const botonSesion = document.getElementById("botonSesion");
-        const menuIngresar = document.getElementById("menuIngresar");
 
         if (sesionActiva === "true") {
             textoBienvenida.textContent = `Hola, ${nombreUsuario} (${rolUsuario.toUpperCase()})`;
@@ -116,7 +111,6 @@ y propicio para el descanso y la cultura.
     function gestionarSesion() {
         const sesionActiva = localStorage.getItem("sesionActiva");
         if (sesionActiva === "true") {
-        
             localStorage.clear();
             alert("Sesión cerrada con éxito.");
             window.location.reload();

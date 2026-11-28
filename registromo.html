@@ -1,21 +1,32 @@
 <html>
-<head><meta charset="UTF-8">
-    <title>Registro de MObiliario y Equipo</title>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Mobiliario y Equipo</title>
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body bgcolor="#121212">
-<h1>Registro de Mobiliario y Equipo de la cafeteria</h1>
+    <script>
+        const rolUsuario = localStorage.getItem("rolUsuario");
+        if (rolUsuario !== "admin") {
+            alert("Acceso denegado. Esta sección es exclusiva para administradores.");
+            window.location.href = "index.html";
+        }
+    </script>
+
+    <h1>Registro de mobiliario y equipo de la cafetería</h1>
     <form id="formMobiliario">
         <p>
             <label for="Nombre">Nombre del mobiliario o equipo:</label><br>
-            <input type="text" id="Nombre" required placeholder="Ej. MEsas, sillas, libros, etc.">
+            <input type="text" id="Nombre" required placeholder="Ej. Mesas, sillas, libros, etc." class="input-login">
         </p>
         <p>
             <label for="cantidad">Cantidad:</label><br>
-            <input type="number" id="cantidad" required placeholder="Ej. 10, 20, 30, etc.">
+            <input type="number" id="cantidad" required placeholder="Ej. 10, 20, 30, etc." class="input-login">
         </p>
-        <button type="submit">Guardar Registro</button>
+        <button type="submit" class="boton-principal">Guardar</button>
     </form>
+
     <script>
         document.getElementById('formMobiliario').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -23,4 +34,5 @@
             this.reset();
         });
     </script>
-</body></html>
+</body>
+</html>

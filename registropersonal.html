@@ -1,26 +1,35 @@
 <html>
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Registro de personal</title>
     <style>
-    body {
-        color: #E0F7FA;
-    }
-</style>
-<link rel="stylesheet" href="estilos.css">
+        body {
+            color: #E0F7FA;
+        }
+    </style>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body bgcolor="#121212">
+    <script>
+        const rolUsuario = localStorage.getItem("rolUsuario");
+        if (rolUsuario !== "admin") {
+            alert("Acceso denegado. Esta sección es exclusiva para administradores.");
+            window.location.href = "index.html";
+        }
+    </script>
+
     <h1>Registro de personal</h1>
     <form id="formPersonal">
         <p>
-            <label for="Nombre">Nombre del empleado:</label><br>
-            <input type="text" id="nombre" required>
+            <label for="nombre">Nombre del empleado:</label><br>
+            <input type="text" id="nombre" required class="input-login">
         </p>
         <p>
             <label for="puesto">Puesto:</label><br>
-            <select id="puesto" required>
+            <select id="puesto" required class="input-login">
                 <option value="">Seleccione un puesto</option>
-                <option value="gerente">Mesero</option>
+                <option value="mesero">Mesero</option>
                 <option value="cajero">Cajero</option>
                 <option value="contador">Contador</option>
                 <option value="limpieza">Personal de limpieza</option>
@@ -29,15 +38,17 @@
         </p>
         <p>
             <label for="sueldo">Sueldo:</label><br>
-            <input type="text" id="sueldo" required>
+            <input type="text" id="sueldo" required class="input-login">
         </p>
-        <button type="submit">Guardar Empleado</button>
+        <button type="submit" class="boton-principal">Guardar Empleado</button>
     </form>
-<script>
-    document.getElementById('formPersonal').addEventListener('submit', function(e) {
+
+    <script>
+        document.getElementById('formPersonal').addEventListener('submit', function(e) {
             e.preventDefault();
             alert('¡Empleado guardado con éxito!');
             this.reset();
         });
-</script>
-</body></html>
+    </script>
+</body>
+</html>
