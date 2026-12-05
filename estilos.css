@@ -156,7 +156,7 @@ img {
 .barra-navegacion ul li {
     list-style: none !important;
     margin: 0 !important;
-    display: inline-block !important;
+    display: inline-block 
 }
 
 .barra-navegacion li a {
@@ -262,3 +262,6 @@ img {
     line-height: 1.6;
 }
 
+.barra-navegacion .oculto {
+    display: none !important;
+}
