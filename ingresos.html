@@ -65,11 +65,9 @@ const firebaseConfig = {
   appId: "1:463793564881:web:fbf3965ea093f212c069f0",
   measurementId: "G-XYYFC7XD00"
 };
-
-// Inicializar Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
-const auth = getAuth(app); // ¡Importante: Definir auth aquí!
+const auth = getAuth(app); 
 
 function alternarFormularios(e) {
     if (e) e.preventDefault();
