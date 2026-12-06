@@ -101,7 +101,7 @@ img {
 .logos img {
     width: 130px;
     height: 90px;
-    object-fit;
+    object-fit: unset;
     margin: 5px;
 }
 
@@ -110,6 +110,13 @@ img {
 .encabezado {
     text-align: center;
     padding: 20px;
+    background: rgba(25, 25, 25, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 /* TARJETAS */
