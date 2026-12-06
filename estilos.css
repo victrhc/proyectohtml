@@ -99,9 +99,9 @@ img {
 /* LOGOS */
 
 .logos img {
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
+    width: 130px;
+    height: 90px;
+    object-fit;
     margin: 5px;
 }
 
