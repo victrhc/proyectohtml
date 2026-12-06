@@ -2,17 +2,16 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de personal</title>
-    <style>
-        body {
-            color: #E0F7FA;
-        }
-    </style>
     <link rel="stylesheet" href="estilos.css">
 </head>
-<body bgcolor="#121212">
+
+<body>
+
     <script>
         const rolUsuario = localStorage.getItem("rolUsuario");
+
         if (rolUsuario !== "admin") {
             alert("Acceso denegado. Esta sección es exclusiva para administradores.");
             window.location.href = "index.html";
@@ -20,28 +19,40 @@
     </script>
 
     <h1>Registro de personal</h1>
-    <form id="formPersonal">
-        <p>
-            <label for="nombre">Nombre del empleado:</label><br>
-            <input type="text" id="nombre" required class="input-login">
-        </p>
-        <p>
-            <label for="puesto">Puesto:</label><br>
-            <select id="puesto" required class="input-login">
-                <option value="">Seleccione un puesto</option>
-                <option value="mesero">Mesero</option>
-                <option value="cajero">Cajero</option>
-                <option value="contador">Contador</option>
-                <option value="limpieza">Personal de limpieza</option>
-                <option value="tecnico">Técnico Programador</option>
-            </select>
-        </p>
-        <p>
-            <label for="sueldo">Sueldo:</label><br>
-            <input type="text" id="sueldo" required class="input-login">
-        </p>
-        <button type="submit" class="boton-principal">Guardar Empleado</button>
-    </form>
+
+    <div class="tarjeta">
+
+        <form id="formPersonal">
+
+            <p>
+                <label for="nombre">Nombre del empleado:</label><br>
+                <input type="text" id="nombre" required class="input-login">
+            </p>
+
+            <p>
+                <label for="puesto">Puesto:</label><br>
+                <select id="puesto" required class="input-login">
+                    <option value="">Seleccione un puesto</option>
+                    <option value="mesero">Mesero</option>
+                    <option value="cajero">Cajero</option>
+                    <option value="contador">Contador</option>
+                    <option value="limpieza">Personal de limpieza</option>
+                    <option value="tecnico">Técnico Programador</option>
+                </select>
+            </p>
+
+            <p>
+                <label for="sueldo">Sueldo:</label><br>
+                <input type="text" id="sueldo" required class="input-login">
+            </p>
+
+            <button type="submit" class="boton-principal">
+                Guardar Empleado
+            </button>
+
+        </form>
+
+    </div>
 
     <script>
         document.getElementById('formPersonal').addEventListener('submit', function(e) {
@@ -50,5 +61,6 @@
             this.reset();
         });
     </script>
+
 </body>
 </html>

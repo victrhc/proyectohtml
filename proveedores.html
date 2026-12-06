@@ -1,52 +1,75 @@
 <html>
+<html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de proveedores</title>
     <link rel="stylesheet" href="estilos.css">
-<body bgcolor="#121212">
+</head>
+
+<body>
+
     <h1>Registro de proveedores</h1>
 
-    <form id="formProveedor">
-        <p>
-            <label for="clave">Clave del proveedor:</label><br>
-            <input type="text" name="clave" required>
-        </p>
-        <p>
-            <label for="nombre">Nombre o razón social:</label><br>
-            <input type="text" name="Nombre" required>
-        </p>
-        <p>
-            <label for="direccion">RFC del proveedor:</label><br>
-            <input type="text" name="rfc" required>
-        </p>
-        <p>
-            <label for="telefono">Dirección de la empresa:</label><br>
-            <input type="text" name="Dirección" required>
-        </p>
-        <p>
-            <label for="telefono">Teléfono:</label><br>
-            <input type="text" name="telefono" required>
-        </p>
-        <p>
-            <label for="correo">Correo electrónico:</label><br>
-            <input type="email" name="correo" required>
-        </p>
-        <p>
-            <label for="contacto">Contacto de quien va a surtir:</label><br>
-            <input type="text" name="contacto">
-        </p>
-        <p>
-            <label for="SitioWeb">Sitio web:</label><br>
-            <input type="text" name="sitioweb">
-        </p>
-        <button type="submit">Guardar</button>
-    </form>
-<script>
-    document.getElementById('formProveedor').addEventListener('submit', function(e) {
+    <div class="tarjeta">
+
+        <form id="formProveedor">
+
+            <p>
+                <label for="clave">Clave del proveedor:</label><br>
+                <input type="text" id="clave" name="clave" required class="input-login">
+            </p>
+
+            <p>
+                <label for="nombre">Nombre o razón social:</label><br>
+                <input type="text" id="nombre" name="nombre" required class="input-login">
+            </p>
+
+            <p>
+                <label for="rfc">RFC del proveedor:</label><br>
+                <input type="text" id="rfc" name="rfc" required class="input-login">
+            </p>
+
+            <p>
+                <label for="direccion">Dirección de la empresa:</label><br>
+                <input type="text" id="direccion" name="direccion" required class="input-login">
+            </p>
+
+            <p>
+                <label for="telefono">Teléfono:</label><br>
+                <input type="text" id="telefono" name="telefono" required class="input-login">
+            </p>
+
+            <p>
+                <label for="correo">Correo electrónico:</label><br>
+                <input type="email" id="correo" name="correo" required class="input-login">
+            </p>
+
+            <p>
+                <label for="contacto">Contacto de quien va a surtir:</label><br>
+                <input type="text" id="contacto" name="contacto" class="input-login">
+            </p>
+
+            <p>
+                <label for="sitioweb">Sitio web:</label><br>
+                <input type="text" id="sitioweb" name="sitioweb" class="input-login">
+            </p>
+
+            <button type="submit" class="boton-principal">Guardar</button>
+
+        </form>
+
+    </div>
+
+    <script>
+        document.getElementById('formProveedor').addEventListener('submit', function(e) {
             e.preventDefault();
             alert('¡Proveedor guardado con éxito!');
             this.reset();
         });
-</script>
-</body></html>
+    </script>
+
+</body>
+</html>
+
 

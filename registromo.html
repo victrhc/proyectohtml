@@ -2,12 +2,16 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de Mobiliario y Equipo</title>
     <link rel="stylesheet" href="estilos.css">
 </head>
-<body bgcolor="#121212">
+
+<body>
+
     <script>
         const rolUsuario = localStorage.getItem("rolUsuario");
+
         if (rolUsuario !== "admin") {
             alert("Acceso denegado. Esta sección es exclusiva para administradores.");
             window.location.href = "index.html";
@@ -15,17 +19,39 @@
     </script>
 
     <h1>Registro de mobiliario y equipo de la cafetería</h1>
-    <form id="formMobiliario">
-        <p>
-            <label for="Nombre">Nombre del mobiliario o equipo:</label><br>
-            <input type="text" id="Nombre" required placeholder="Ej. Mesas, sillas, libros, etc." class="input-login">
-        </p>
-        <p>
-            <label for="cantidad">Cantidad:</label><br>
-            <input type="number" id="cantidad" required placeholder="Ej. 10, 20, 30, etc." class="input-login">
-        </p>
-        <button type="submit" class="boton-principal">Guardar</button>
-    </form>
+
+    <div class="tarjeta">
+
+        <form id="formMobiliario">
+
+            <p>
+                <label for="Nombre">Nombre del mobiliario o equipo:</label><br>
+                <input
+                    type="text"
+                    id="Nombre"
+                    required
+                    placeholder="Ej. Mesas, sillas, libros, etc."
+                    class="input-login">
+            </p>
+
+            <p>
+                <label for="cantidad">Cantidad:</label><br>
+                <input
+                    type="number"
+                    id="cantidad"
+                    required
+                    min="1"
+                    placeholder="Ej. 10, 20, 30, etc."
+                    class="input-login">
+            </p>
+
+            <button type="submit" class="boton-principal">
+                Guardar
+            </button>
+
+        </form>
+
+    </div>
 
     <script>
         document.getElementById('formMobiliario').addEventListener('submit', function(e) {
@@ -34,5 +60,6 @@
             this.reset();
         });
     </script>
+
 </body>
 </html>
