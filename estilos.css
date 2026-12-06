@@ -275,7 +275,7 @@ a:hover {
     display: none !important;
 }
 
-{ 
+* {
     box-sizing: border-box;
 }
 
