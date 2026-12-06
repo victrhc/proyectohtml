@@ -1,10 +1,16 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #ffffff;
+    background-color: #121212;
     background-image: radial-gradient(circle at 50% 20%, #1a1a1a 0%, #0b0b0b 100%);
     color: #E0F7FA;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
     padding: 20px;
+    width: 100%;
+    min-height: 100vh;
 }
 
 .proyecto {
@@ -276,26 +282,122 @@ body {
     width: 100%;
 }
 
+@media screen and (max-width: 900px) {
 
+    .columnas {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .columnas .tarjeta {
+        flex: 1 1 45%;
+    }
+
+    .nombre-cafe {
+        font-size: 38px;
+    }
+
+    .barra-navegacion {
+        width: 100%;
+    }
+
+}
 
 @media screen and (max-width: 600px) {
 
-    .encabezado {
-        flex-direction: column;
-        text-align: center;
-    }
-    .logos img {
-        max-width: 100px;
+    body {
+        padding: 10px;
     }
 
-    body {
+    .proyecto {
+        font-size: 17px;
+    }
+
+    .eslogan {
+        font-size: 18px;
+    }
+
+    .nombre-cafe {
+        font-size: 30px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .encabezado {
+        padding: 10px;
+    }
+
+    .logos img {
+        max-width: 80px;
+        height: auto;
+    }
+
+    .columnas {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .columnas .tarjeta {
+        width: 100%;
+    }
+
+    .tarjeta {
+        padding: 16px;
+        margin: 12px 0;
+    }
+
+    .barra-navegacion {
+        width: 100%;
+        max-width: 100%;
+        padding: 10px;
+        margin: 15px auto;
+    }
+
+    .barra-navegacion ul {
+        flex-direction: column !important;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .barra-navegacion li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .barra-navegacion li a {
+        width: 100%;
         font-size: 14px;
+        padding: 10px;
     }
+
+    .menu {
+        width: 100%;
+    }
+
+    .menu td {
+        padding: 4px;
+    }
+
+    .caja-login {
+        width: 100%;
+        max-width: 350px;
+    }
+
 }
-{
-    @media screen and (max-width: 601px) and (max-width: 900px) {
-        body {
-            font-size: 16px;
-        }
-    }
+
+/* IMÁGENES RESPONSIVAS */
+img {
+    max-width: 100%;
+    height: auto;
 }
