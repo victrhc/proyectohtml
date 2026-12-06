@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coyocafé</title>
     <link rel="stylesheet" href="estilos.css">
-    <script src="scripts.js"></script>
+    <script src="script.js"></script>
 </head>
 <body>
 
@@ -41,7 +41,7 @@
     </ul>
 </nav>
 
-<div class="columnas">
+<div class="columnas solo-visitante">
 
     <div class="tarjeta">
         <h2 style="color: #E0F7FA;">Integrantes:</h2>
@@ -72,71 +72,17 @@
 </div>
 
 
-<div class="tarjeta">
+<div class="tarjeta solo-visitante"> 
     <h1>Misión</h1>
 <p><font size="4">Ser un espacio de encuentro único que combine la pasión por la lectura y el buen café, ofreciendo a nuestra comunidad una amplia variedad de cafés artesanales, tés y tisanas en un ambiente cálido, acogedor y propicio para el descanso y la cultura.</font></p>
 </div>
 
-<div class="tarjeta">
+<div class="tarjeta solo-visitante">
     <h1>Visión</h1>
 <p><font size="4">
     Ser el punto de encuentro favorito de estudiantes y vecinos. Queremos inspirar el hábito de la lectura, consentirte con productos excepcionales y regalarte un espacio acogedor donde cada café sea una nueva historia por descubrir.
 </font></p>
 </div>
 
-<script>
-window.addEventListener("DOMContentLoaded", function() {
-
-    const sesionActiva = localStorage.getItem("sesionActiva");
-    const rolUsuario = localStorage.getItem("rolUsuario");
-    const nombreUsuario = localStorage.getItem("nombreUsuario");
-
-    const textoBienvenida = document.getElementById("textoBienvenida");
-    const botonSesion = document.getElementById("botonSesion");
-
-    const enlacesAdmin = document.querySelectorAll(".solo-admin");
-
-    if (sesionActiva === "true") {
-
-        textoBienvenida.textContent = `Hola, ${nombreUsuario} (${rolUsuario.toUpperCase()})`;
-        botonSesion.textContent = "Cerrar Sesión";
-
-        if (rolUsuario && rolUsuario.trim().toLowerCase() === "admin") {
-
-            enlacesAdmin.forEach(function(enlace) {
-                enlace.classList.remove("oculto");
-            });
-
-        }
-
-    } else {
-
-        textoBienvenida.textContent = "Visitante (No ha iniciado sesión)";
-        botonSesion.textContent = "Iniciar Sesión";
-
-    }
-
-});
-
-function gestionarSesion() {
-
-    const sesionActiva = localStorage.getItem("sesionActiva");
-
-    if (sesionActiva === "true") {
-
-        localStorage.removeItem("sesionActiva");
-        localStorage.removeItem("rolUsuario");
-        localStorage.removeItem("nombreUsuario");
-
-        alert("Sesión cerrada con éxito.");
-        window.location.reload();
-
-    } else {
-
-        window.location.href = "ingresos.html";
-
-    }
-}
-</script>
 </body>
 </html>

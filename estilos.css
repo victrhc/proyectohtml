@@ -424,3 +424,6 @@ img {
     }
 }
 
+.oculto {
+    display: none !important;
+}
